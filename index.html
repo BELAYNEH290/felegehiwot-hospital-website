@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="Logo.png">
+    <title>Felegehiwot-Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container top-bar-flex">
+            <div class="top-contacts">
+                <span><i class="fas fa-phone-alt"></i> Emergency: +251-582-206959</span>
+                <span><i class="fas fa-envelope"></i> felegehiwothospital.gov.et</span>
+                <span><i class="fas fa-map-marker-alt"></i> Bahir Dar, Ethiopia</span>
+            </div>
+            <div class="top-actions">
+                <select id="langSelect" onchange="switchLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ (Amharic)</option>
+                    <option value="om">Afaan Oromoo</option>
+                </select>
+                <!-- <div class="role-switcher-banner">
+                   <label><i class="fas fa-user-shield"></i> Role:</label>
+                    <select id="activeRole" onchange="changeUserRole(this.value)">
+                        <option value="guest">Guest / Public Visitor</option>
+                        <option value="patient">Patient Portal</option>
+                        <option value="student">Medical Student / Learner</option>
+                        <option value="instructor">Doctor / Instructor</option>
+                        <option value="admin">Super Administrator</option>
+                    </select>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="logo-icon"><i class=""></i></div>
+                <div>
+                    <img src="Logo.png" alt="Hospital Logo">
+                 
+                    <p>Felegehiwot Comprehensive Specialized Hospital</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="active" onclick="switchTab('home')">Home</a></li>
+                    <li><a href="#about" onclick="switchTab('about')">About Us</a></li>
+                    <li><a href="#departments" onclick="switchTab('departments')">Departments</a></li>
+                    <li><a href="#doctors" onclick="switchTab('doctors')">Specialists</a></li>
+                    <li><a href="#services" onclick="switchTab('services')">Services</a></li>
+                    <li><a href="#portal" onclick="switchTab('portal')">Patient Portal</a></li>
+                    <li><a href="#elearning" onclick="switchTab('elearning')" class="lms-nav-btn"><i class="fas fa-graduation-cap"></i> E-Learning LMS</a></li>
+                    <li><a href="#admin" onclick="switchTab('admin')" id="adminNavTab" style="display:none;"><i class="fas fa-cogs"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="mainContainer">
+          <section id="tab-home" class="tab-content active">
+            <div class="hero-banner">
+                <div class="container hero-content">
+                    <h2>Excellence in Healthcare</h2>
+                    <p><marquee>Providing advanced tertiary medical care, clinical research, and professional medical training for the Amhara Region and beyond.</marquee></p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" onclick="switchTab('portal')"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+                        <button class="btn btn-secondary" onclick="switchTab('elearning')"><i class="fas fa-book-medical"></i> Access Medical LMS</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container stats-grid">
+                <div class="stat-card"><i class="fas fa-bed"></i><h3>500+</h3><p>Inpatient Beds</p></div>
+                <div class="stat-card"><i class="fas fa-user-md"></i><h3>120+</h3><p>Specialist Doctors</p></div>
+                <div class="stat-card"><i class="fas fa-clinic-medical"></i><h3>20+</h3><p>Specialized Clinics</p></div>
+                <div class="stat-card"><i class="fas fa-graduation-cap"></i><h3>1,100+</h3><p>Trained Health Professionals</p></div>
+            </div>
+
+            <div class="container section-padding">
+                <h2 class="section-title"><span>Featured</span> Departments</h2>
+                <div class="grid-3" id="homeDeptGrid"></div>
+            </div>
+        </section>
+        <section id="tab-about" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">About <span>Felegehiwot Comprehensive Specialized Hospital</span></h2>
+                <div class="about-grid">
+                    <div>
+                        <h3>Our History & Vision</h3>
+                        <p><b>Establishment:-</b> The hospital was originally established in 1953, with early development supported internationally (including cooperation from countries like the Soviet Union and Germany).</p>
+                        <p><strong>Vision:</strong> To emerge as a leading, nationally and globally recognized center of excellence in specialized clinical medical services, health professional education, and research—setting high standards for compassionate, innovative, and accessible healthcare.</p>
+                        <p><strong>Mission:</strong> To deliver equitable, high-quality, comprehensive specialized medical and surgical services, foster a conducive learning environment for medical and health science students, and conduct impactful health research that addresses community needs.</p>
+                    </div>
+                    <div class="director-card">
+                        <img src="CEO.png" alt="Hospital Director">
+                        <h4>Dr. Eskedar Silesh</h4>
+                        <p>Chief Executive Officer (CEO)</p>
+                        <blockquote>"Our commitment is centered on patient safety, clinical excellence, and continuous professional development for all healthcare practitioners."</blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tab-departments" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">Medical <span>Departments</span></h2>
+                <input type="text" id="deptSearch" placeholder="Search departments..." onkeyup="filterDepartments()" class="search-input">
+                <div class="grid-3" id="fullDeptGrid"></div>
+            </div>
+        </section>
+       <section id="tab-doctors" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">Our <span>Specialists</span></h2>
+                <div class="filter-bar">
+                    <select id="specFilter" onchange="filterDoctors()">
+                        <option value="">All Specialties</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Surgery">Surgery</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Radiology">Radiology</option>
+                    </select>
+                </div>
+                <div class="grid-3" id="doctorsGrid"></div>
+            </div>
+        </section>
+        <section id="tab-services" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">Specialized <span>Medical Services</span></h2>
+                <div class="grid-2" id="servicesGrid"></div>
+            </div>
+        </section>
+        <section id="tab-portal" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">Patient <span>Portal & Appointments</span></h2>
+                <div class="portal-grid">
+                    <div class="card form-card">
+                        <h3>Book Online Consultation</h3>
+                        <form id="appointmentForm" onsubmit="handleAppointmentSubmit(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="patName" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="patPhone" required placeholder="+251 9XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label>Select Department</label>
+                                <select id="patDept" required>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Neurology">Neurology</option>
+                                    <option value="Surgery">General Surgery</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Internal Medicine">Internal Medicine</option>
+                                    <option value="Psychiatry and Mental Health">Psychiatry and Mental Health</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Date</label>
+                                <input type="date" id="patDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Clinical Reason / Symptoms</label>
+                                <textarea id="patReason" rows="3" required placeholder="Describe your symptoms..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Submit Appointment Request</button>
+                        </form>
+                    </div>
+                    <div class="card status-card">
+                        <h3>My Appointments & Status</h3>
+                        <div id="appointmentListContainer">
+                            <p class="text-muted">No appointments booked yet. Submit a request to track status.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tab-elearning" class="tab-content">
+            <div class="lms-hero">
+                <div class="container">
+                    <h2>Felegehiwot Comprehensive Specialized Hospital Medical E-Learning & CPD Platform</h2>
+                    <p>Advanced continuous professional development, video lectures, clinical case studies, and accredited certifications.</p>
+                </div>
+            </div>
+            <div class="container section-padding">
+                <div class="lms-tabs">
+                    <button class="lms-tab-btn active" onclick="switchLmsTab('catalog')">Course Catalog</button>
+                    <button class="lms-tab-btn" onclick="switchLmsTab('classroom')">Active Classroom</button>
+                    <button class="lms-tab-btn" onclick="switchLmsTab('dashboard')">Student Dashboard</button>
+                    <button class="lms-tab-btn" onclick="switchLmsTab('verify')">Certificate Verification</button>
+                </div>
+                <div id="lms-catalog" class="lms-view active">
+                    <h3 class="mb-4">Available Medical Courses & CPD Modules</h3>
+                    <div class="grid-3" id="courseCatalogGrid"></div>
+                </div>
+                <div id="lms-classroom" class="lms-view">
+                    <div class="classroom-grid">
+                        <div class="video-container">
+                            <div class="video-player-mock">
+                                <i class="fas fa-play-circle"></i>
+                                <span>Clinical Lecture: Advanced Cardiac Life Support (ACLS)</span>
+                            </div>
+                            <div class="lesson-materials mt-3">
+                                <h4>Course Materials & Resources</h4>
+                                <ul>
+                                    <li><a href="#" onclick="alert('Downloading lecture slides PDF...')"><i class="fas fa-file-pdf"></i> ACLS Guidelines 2026.pdf</a></li>
+                                    <li><a href="#" onclick="alert('Downloading case study...')"><i class="fas fa-file-word"></i> Clinical_Case_Study_04.docx</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="quiz-container card">
+                            <h3>Module Assessment Quiz</h3>
+                            <form id="quizForm" onsubmit="submitQuiz(event)">
+                                <p><strong>Question 1:</strong> What is the recommended chest compression rate for adult CPR?</p>
+                                <label><input type="radio" name="q1" value="a"> 80 - 100 /min</label><br>
+                                <label><input type="radio" name="q1" value="b"> 100 - 120 /min</label><br>
+                                <label><input type="radio" name="q1" value="c"> 140 - 160 /min</label><br>
+                                
+                                <p class="mt-3"><strong>Question 2:</strong> First-line drug in cardiac arrest with VF/pulseless VT?</p>
+                                <label><input type="radio" name="q2" value="a"> Atropine</label><br>
+                                <label><input type="radio" name="q2" value="b"> Amiodarone</label><br>
+                                <label><input type="radio" name="q2" value="c"> Epinephrine</label><br>
+
+                                <button type="submit" class="btn btn-primary mt-4 btn-block">Submit Examination</button>
+                            </form>
+                            <div id="quizResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+                            <div id="lms-dashboard" class="lms-view">
+                    <h3>My Learning Progress</h3>
+                    <div class="grid-3 mt-3" id="myCoursesGrid"></div>
+                    <h3 class="mt-5">My Earned Certificates</h3>
+                    <div class="grid-2 mt-3" id="myCertificatesGrid"></div>
+                </div>
+                <div id="lms-verify" class="lms-view">
+                    <div class="card verify-card">
+                        <h3>Public Certificate Verification</h3>
+                        <p>Enter the unique certificate ID issued by FHCSH E-Learning Academy to verify authenticity.</p>
+                        <div class="form-group flex-group mt-3">
+                            <input type="text" id="verifyInput" placeholder="e.g. FHCSH-88392">
+                            <button class="btn btn-primary" onclick="verifyCertificate()">Verify</button>
+                        </div>
+                        <div id="verifyResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tab-admin" class="tab-content">
+            <div class="container section-padding">
+                <h2 class="section-title">Central <span>Administration Dashboard</span></h2>
+                <div class="stats-grid mb-4">
+                    <div class="stat-card"><h3>142</h3><p>Total Appointments</p></div>
+                    <div class="stat-card"><h3>1,280</h3><p>Registered Students</p></div>
+                    <div class="stat-card"><h3>45</h3><p>Active Courses</p></div>
+                    <div class="stat-card"><h3>99.5%</h3><p>System Uptime</p></div>
+                </div>
+
+                <div class="card mb-4">
+                    <h3>Manage Patient Appointments</h3>
+                    <div style="overflow-x:auto;" class="mt-3">
+                        <table class="admin-table" id="adminAppointmentTable">
+                            <thead>
+                                <tr><th>ID</th><th>Patient</th><th>Phone</th><th>Department</th><th>Date</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Database Explorer & Inspection</h3>
+                    <p class="text-muted">Live view of local browser database records (`tbl_appointments`, `tbl_courses`, `tbl_audit_logs`).</p>
+                    <button class="btn btn-secondary mt-3" onclick="exportDatabaseJSON()"><i class="fas fa-download"></i> Export Full Database (JSON)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>Felegehiwot Comprehensive Specialized Hospital</h3>
+                <p>Bahir Dar, Amhara Region, Ethiopia</p>
+                <p><i class="fas fa-phone"></i> +251-582-206959</p>
+                <p><i class="fas fa-envelope"></i> felegehiwothospital.gov.et</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="switchTab('home')">Home</a></li>
+                    <li><a href="#about" onclick="switchTab('about')">About Us</a></li>
+                    <li><a href="#departments" onclick="switchTab('departments')">Departments</a></li>
+                    <li><a href="#portal" onclick="switchTab('portal')">Patient Portal</a></li>
+                    <li><a href="#elearning" onclick="switchTab('elearning')">E-Learning LMS</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Emergency Services</h4>
+                <p>Emergency & Critical Care Unit is open 24/7 with dedicated trauma and intensive care specialists.</p>
+                <p class="emergency-badge"><i class="fas fa-ambulance"></i> Emergency Hotline: 058-220-0000</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Felegehiwot Comprehensive Specialized Hospital. All Rights Reserved. Powered by <strong>Belayneh K.</strong> Department of Information Technology. Phone:- 09 18 96 06 91</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
